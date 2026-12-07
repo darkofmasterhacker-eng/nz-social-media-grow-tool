@@ -1,6 +1,3 @@
-// Nawab Social Hack - Main App
-// Developer: Nawab Zada Hacker☠️🦅
-
 const SERVICES = [
   { id: 'tiktok', name: 'TikTok Hack', icon: 'fab fa-tiktok', color: '#ff0050', desc: 'Free TikTok followers, likes, views & monetize unlock' },
   { id: 'facebook', name: 'Facebook Hack', icon: 'fab fa-facebook', color: '#1877f2', desc: 'Facebook account recovery & free boost tools' },
@@ -28,7 +25,6 @@ let currentUser = null;
 let currentService = null;
 let followed = { 1: false, 2: false, 3: false };
 
-// ========== LOCK SCREEN ==========
 (function initLock() {
   const unlocked = localStorage.getItem('nawab_unlocked');
   if (unlocked === '1') {
@@ -64,7 +60,6 @@ function checkVerify() {
   }
 }
 
-// Tabs
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -75,11 +70,9 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-// Auth state
 auth.onAuthStateChanged(user => {
   if (user) {
     currentUser = user;
-    // only show dashboard if unlocked
     if (localStorage.getItem('nawab_unlocked') === '1') {
       showDashboard();
       loadUserData();
@@ -94,7 +87,6 @@ auth.onAuthStateChanged(user => {
   }
 });
 
-// Register
 document.getElementById('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const username = document.getElementById('regUsername').value.trim();
